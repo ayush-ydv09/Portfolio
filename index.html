@@ -206,8 +206,7 @@
 
     <section class="section" id="focus">
       <div class="section-head">
-        <div class="section-kicker">02 / Engineering focus</div>
-        <div>
+        <div class="section-kicker">02 / Engineering focus</div>        <div>
           <h2>Building a strong firmware foundation</h2>
           <p class="section-intro">The areas I'm practising and developing through projects — with an emphasis on understanding how the complete embedded system behaves.</p>
         </div>
@@ -285,13 +284,6 @@
           <div class="tags"><span class="tag">Arduino</span><span class="tag">C/C++</span><span class="tag">ADC</span><span class="tag">Servo control</span></div>
           <a class="project-link" href="https://github.com/ayush-ydv09/ROBOTIC_ARM" target="_blank" rel="noreferrer">View repository ↗</a>
         </article>
-        <article class="project">
-          <div class="project-top"><span>Battery monitoring</span><span>04</span></div>
-          <h3>Battery Management System</h3>
-          <p>A battery parameter monitoring project exploring measurement, monitoring, and the role of embedded control and protection concepts in a battery management system.</p>
-          <div class="tags"><span class="tag">Embedded systems</span><span class="tag">Battery monitoring</span><span class="tag">Measurement</span></div>
-          <span class="project-link">Project experience</span>
-        </article>
       </div>
     </section>
 
@@ -338,49 +330,3 @@
     document.getElementById("themeToggle").addEventListener("click", () => {
       const next = root.dataset.theme === "light" ? "dark" : "light";
       if (next === "dark") delete root.dataset.theme; else root.dataset.theme = next;
-      localStorage.setItem("ay-theme", next);
-    });
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    const adc = document.getElementById("adcControl");
-    const pwm = document.getElementById("pwmControl");
-    const log = document.getElementById("serialLog");
-    function addLog(message) {
-      const item = document.createElement("li");
-      item.textContent = message;
-      log.prepend(item);
-      while (log.children.length > 4) log.lastElementChild.remove();
-    }
-    function updateAdc() {
-      const raw = Number(adc.value);
-      const volts = raw / 4095 * 3.3;
-      document.getElementById("adcValue").textContent = raw.toLocaleString("en-IN");
-      document.getElementById("adcVoltage").textContent = volts.toFixed(2) + " V · 0–3.3 V reference";
-      document.getElementById("adcPercent").textContent = (raw / 4095 * 100).toFixed(1) + "%";
-      addLog("ADC0: raw=" + raw + ", v=" + volts.toFixed(2));
-    }
-    function updatePwm() {
-      const duty = Number(pwm.value);
-      document.getElementById("pwmPercent").textContent = duty + "%";
-      const high = 20, low = 75, period = 80, highWidth = period * duty / 100;
-      let d = "";
-      for (let x = 0; x < 320; x += period) {
-        d += "M" + x + " " + low + " L" + x + " " + high + " L" + (x + highWidth) + " " + high + " L" + (x + highWidth) + " " + low + " ";
-      }
-      d += "L320 " + low;
-      document.getElementById("scopePath").setAttribute("d", d);
-      addLog("PWM: duty=" + duty + "%, freq=1kHz");
-    }
-    adc.addEventListener("input", updateAdc);
-    pwm.addEventListener("input", updatePwm);
-    document.getElementById("gpioToggle").addEventListener("click", (event) => {
-      const button = event.currentTarget;
-      const high = button.getAttribute("aria-pressed") !== "true";
-      button.setAttribute("aria-pressed", String(high));
-      document.getElementById("gpioState").textContent = high ? "HIGH" : "LOW";
-      button.textContent = high ? "Toggle GPIO → LOW" : "Toggle GPIO → HIGH";
-      addLog("GPIO25: " + (high ? "HIGH" : "LOW"));
-    });
-  </script>
-</body>
-</html>
