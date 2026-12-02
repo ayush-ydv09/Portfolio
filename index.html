@@ -184,6 +184,12 @@ canvas.gantt { width: 100%; display: block; }
 .proj p { color: var(--fg); }
 .proj .note { color: var(--muted); font-size: 0.9rem; }
 .proj .lnk { font-family: var(--font-mono); font-size: 0.85rem; }
+.project-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; margin: 0.35rem 0; }
+.project-gallery a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
+.project-gallery img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
+.project-gallery a:hover { border-color: var(--cyan); }
+.project-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; }
+@media (max-width: 520px) { .project-gallery { grid-template-columns: 1fr; } }
 
 /* contact */
 .contact-links { display: grid; gap: 0.5rem; font-family: var(--font-mono); font-size: 1.05rem; }
@@ -354,10 +360,22 @@ footer { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1.2re
     </article>
 
     <article class="proj">
-      <div class="proj-h"><h3>ESP32 IoT Sensor Node: PCB Design</h3></div>
-      <div class="chips"><span>KiCad</span><span>Schematic capture</span><span>PCB layout</span><span>BOM</span><span>Hardware design</span></div>
-      <p>A KiCad hardware-design project documenting the schematic, PCB layout, bill of materials, design calculations, assumptions, and assembly notes for an ESP32-based sensor node.</p>
-      <a class="lnk" href="https://github.com/ayush-ydv09/ESP32-IoT-Sensor-Node" target="_blank" rel="noopener">View KiCad project ↗</a>
+      <div class="proj-h"><h3>ESP32 IoT Sensor Node — KiCad PCB Design</h3><span class="pill">Design portfolio project</span></div>
+      <div class="chips"><span>KiCad 8</span><span>ESP32 DevKit</span><span>Schematic capture</span><span>2-layer PCB</span><span>Signal conditioning</span><span>Power circuitry</span><span>BOM</span></div>
+      <p>A custom carrier-board design for an ESP32-based multi-sensor IoT node. The project brings together sensor interfaces, power-input circuitry, signal-conditioning networks, indicator outputs, and a two-layer PCB layout.</p>
+      <div class="flow" aria-label="Hardware system overview"><span>Sensor headers</span><em>→</em><span>ESP32 DevKit</span><em>→</em><span>OLED / buzzer</span></div>
+      <div class="project-gallery" aria-label="KiCad project previews">
+        <a href="https://github.com/ayush-ydv09/ESP32-IoT-Sensor-Node/blob/main/images/schematic.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/ayush-ydv09/ESP32-IoT-Sensor-Node/main/images/schematic.png" alt="ESP32 IoT sensor node KiCad schematic" loading="lazy"></a>
+        <a href="https://github.com/ayush-ydv09/ESP32-IoT-Sensor-Node/blob/main/images/pcb-layout.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/ayush-ydv09/ESP32-IoT-Sensor-Node/main/images/pcb-layout.png" alt="Routed two-layer PCB layout in KiCad" loading="lazy"></a>
+        <a href="https://github.com/ayush-ydv09/ESP32-IoT-Sensor-Node/blob/main/images/pcb-3d-top.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/ayush-ydv09/ESP32-IoT-Sensor-Node/main/images/pcb-3d-top.png" alt="KiCad 3D top view of the carrier PCB" loading="lazy"></a>
+        <a href="https://github.com/ayush-ydv09/ESP32-IoT-Sensor-Node/blob/main/images/pcb-3d-angle.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/ayush-ydv09/ESP32-IoT-Sensor-Node/main/images/pcb-3d-angle.png" alt="KiCad angled 3D view of the carrier PCB" loading="lazy"></a>
+      </div>
+      <p class="note">The repository includes native KiCad schematic and PCB files, a BOM, design calculations, assumptions and risks, and assembly notes. This is a design portfolio project; the PCB has not been fabricated or electrically validated.</p>
+      <div class="project-links">
+        <a class="lnk" href="https://github.com/ayush-ydv09/ESP32-IoT-Sensor-Node" target="_blank" rel="noopener">View project repository ↗</a>
+        <a class="lnk" href="https://github.com/ayush-ydv09/ESP32-IoT-Sensor-Node/tree/main/hardware/KiCad" target="_blank" rel="noopener">KiCad source files ↗</a>
+        <a class="lnk" href="https://github.com/ayush-ydv09/ESP32-IoT-Sensor-Node/tree/main/hardware/docs" target="_blank" rel="noopener">Design documentation ↗</a>
+      </div>
     </article>
 
     <article class="proj">
